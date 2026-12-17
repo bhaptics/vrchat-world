@@ -62,3 +62,14 @@ crashlytics-build.properties
 Assets/PackageMakerWindowData.asset*
 .idea
 .vscode
+
+# Per-user editor state
+/[Uu]ser[Ss]ettings/
+
+# Assets/ is local scratch: only the dev content in Assets/_/ is tracked
+/[Aa]ssets/*
+!/[Aa]ssets/_/
+!/[Aa]ssets/_.meta
+
+# ClientSim's local player data
+/ClientSimStorage/
