@@ -73,3 +73,6 @@ Assets/PackageMakerWindowData.asset*
 
 # ClientSim's local player data
 /ClientSimStorage/
+
+# lilEditorToolbox's record of the unitypackages imported into this checkout
+/jp.lilxyzw.editortoolbox.UnitypackageImporter.asset

@@ -5,6 +5,9 @@
     },
     "com.vrchat.worlds": {
       "version": "3.10.6"
+    },
+    "jp.lilxyzw.editortoolbox": {
+      "version": "2.1.0"
     }
   },
   "locked": {
@@ -21,6 +24,10 @@
       "dependencies": {
         "com.vrchat.base": "3.10.7"
       }
+    },
+    "jp.lilxyzw.editortoolbox": {
+      "version": "2.1.0",
+      "dependencies": {}
     }
   }
 }
