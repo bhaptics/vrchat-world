@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="DeveloperWindow.uss" />
+    <ui:VisualElement name="developerWindow" class="developer-window">
+        <ui:HelpBox message-type="Info" text="This scene isn't linked to a haptic app. Enter the App ID and API key of your haptic app, from the bHaptics Developer Portal, then link." class="unlinked-only" />
+        <ui:TextField name="appIdField" label="App ID" binding-path="appId" />
+        <ui:TextField name="apiKeyField" label="API Key" binding-path="apiKey" />
+        <ui:VisualElement class="buttons">
+            <ui:Button name="linkButton" text="Link" class="unlinked-only" />
+            <ui:Button name="selectButton" text="Select Haptic App" class="linked-only" />
+            <ui:Button name="portalButton" text="Developer Portal" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

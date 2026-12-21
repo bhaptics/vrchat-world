@@ -1,0 +1,17 @@
+.developer-window {
+    padding: 8px;
+}
+
+.buttons {
+    flex-direction: row;
+    margin-top: 4px;
+}
+
+.linked-only,
+.linked .unlinked-only {
+    display: none;
+}
+
+.linked .linked-only {
+    display: flex;
+}
