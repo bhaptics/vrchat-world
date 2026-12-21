@@ -1,3 +1,4 @@
+using System.Globalization;
 using UnityEngine;
 
 namespace bHaptics.VRChatWorld
@@ -29,12 +30,12 @@ namespace bHaptics.VRChatWorld
 
         public static void PlayParam(string eventName, float intensity, float duration, float angleX, float offsetY)
         {
-            Send("PlayParam " + eventName + " " + intensity + " " + duration + " " + angleX + " " + offsetY);
+            Send("PlayParam " + eventName + " " + Format(intensity) + " " + Format(duration) + " " + Format(angleX) + " " + Format(offsetY));
         }
 
         public static void PlayLoop(string eventName, float intensity, float duration, float angleX, float offsetY, int interval, int maxCount)
         {
-            Send("PlayLoop " + eventName + " " + intensity + " " + duration + " " + angleX + " " + offsetY + " " + interval + " " + maxCount);
+            Send("PlayLoop " + eventName + " " + Format(intensity) + " " + Format(duration) + " " + Format(angleX) + " " + Format(offsetY) + " " + interval + " " + maxCount);
         }
 
         public static void Stop(string eventName)
@@ -92,6 +93,12 @@ namespace bHaptics.VRChatWorld
         public static void GetParams(Transform playerTransform, Vector3 globalHitPosition, out float angle, out float offset)
         {
             GetParams(playerTransform.position, playerTransform.rotation, globalHitPosition, out angle, out offset);
+        }
+
+        // Always a decimal point: left to the player's culture, a German or French PC writes 0,5.
+        private static string Format(float value)
+        {
+            return value.ToString(CultureInfo.InvariantCulture);
         }
 
         private static void Send(string command)
