@@ -42,6 +42,8 @@ namespace bHaptics.VRChatWorld
             content.Q<Button>("selectButton").clicked += SelectHapticApp;
             content.Q<Button>("portalButton").clicked += () => Application.OpenURL(DeveloperPortalUrl);
 
+            // Unity keeps the field across a script compilation, but these new fields are bound to nothing.
+            hapticApp = null;
             EditorApplication.hierarchyChanged += Refresh;
             Refresh();
         }
