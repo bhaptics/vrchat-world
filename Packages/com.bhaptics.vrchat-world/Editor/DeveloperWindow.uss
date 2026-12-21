@@ -1,4 +1,5 @@
 .developer-window {
+    flex-grow: 1;
     padding: 8px;
 }
 
@@ -7,6 +8,33 @@
     margin-top: 4px;
 }
 
+.events {
+    flex-grow: 1;
+    margin-top: 8px;
+}
+
+.events-header {
+    flex-direction: row;
+    align-items: center;
+}
+
+.events-count {
+    flex-grow: 1;
+    -unity-font-style: bold;
+}
+
+.events-list {
+    flex-grow: 1;
+    min-height: 54px;
+    margin-top: 4px;
+}
+
+.events-hint {
+    margin-top: 4px;
+    white-space: normal;
+}
+
+.hidden,
 .linked-only,
 .linked .unlinked-only {
     display: none;

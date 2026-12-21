@@ -17,10 +17,14 @@ Add the bHaptics listing to VCC or ALCOM (`https://vpm.bhaptics.com/index.json`)
 
 ## Quick start
 
-1. Add **Haptic App** (Add Component > bHaptics > Haptic App) to an object in your scene and
-   enter your haptic app's **App ID** and **API Key**. It links when the world loads and tells
-   the Player when the visitor leaves.
-2. Play your events by name from any UdonSharp script:
+1. Open **bHaptics > World > Developer Window**, enter your haptic app's **App ID** and
+   **API Key**, and press **Link**. This adds the **[bHaptics]** object to your scene: its
+   **Haptic App** component links when the world loads and tells the Player when the visitor
+   leaves.
+2. The window lists the events of your haptic app. Press **Refresh** after you change them in
+   the Developer Portal: the window asks the bHaptics server only when you press Link or
+   Refresh.
+3. Play your events by name from any UdonSharp script:
 
 ```csharp
 using bHaptics.VRChatWorld;
@@ -35,6 +39,8 @@ public class Target : UdonSharpBehaviour
 }
 ```
 
+A name that isn't in the list plays nothing and reports nothing, so check it against the window.
+
 Every call plays on the local player only: Udon runs on each visitor's own client, so call it
 where the event happens to that visitor.
 
@@ -42,8 +48,10 @@ The Player may start reading the log after the world loaded. To let visitors lin
 the component's `Link` from a UI button or with `SendCustomEvent`; turn **Link On Start** off to
 link only then. `Ping` and `StopAll` can be called the same way.
 
-Without the component, call `Bhaptics.Link(appId, apiKey)` yourself before playing, and
-`Bhaptics.Exit()` when the local player leaves.
+Instead of the window, you can add **Haptic App** yourself (Add Component > bHaptics > Haptic
+App) and enter the App ID and API key on it. Without the component, call
+`Bhaptics.Link(appId, apiKey)` yourself before playing, and `Bhaptics.Exit()` when the local
+player leaves.
 
 ## API
 
