@@ -24,8 +24,8 @@ play its haptic events from Udon. It is the world-side sibling of bHaptics Avata
 ## Conventions
 - Package ID `com.bhaptics.vrchat-world`, display name "bHaptics World", version
   `1.0.0-preview.N` during development.
-- Assemblies follow Package Maker's naming: `com.bhaptics.vrchat-world` (Runtime) and, once
-  there is editor code, `com.bhaptics.vrchat-world.Editor`.
+- Assemblies follow Package Maker's naming: `com.bhaptics.vrchat-world` (Runtime) and
+  `com.bhaptics.vrchat-world.Editor` (Editor).
 - Namespace `bHaptics.VRChatWorld` for every package assembly. Never end a namespace in
   `.Editor` — it shadows `UnityEditor.Editor` inside it.
 - Runtime code is UdonSharp: only what Udon exposes. UdonSharp compiles scripts of an asmdef
