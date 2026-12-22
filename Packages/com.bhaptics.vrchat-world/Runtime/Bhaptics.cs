@@ -96,9 +96,10 @@ namespace bHaptics.VRChatWorld
         }
 
         // Always a decimal point: left to the player's culture, a German or French PC writes 0,5.
+        // Never an exponent: without a format, 0.0000012 is written 1.2E-06. Here it becomes 0.
         private static string Format(float value)
         {
-            return value.ToString(CultureInfo.InvariantCulture);
+            return value.ToString("0.####", CultureInfo.InvariantCulture);
         }
 
         private static void Send(string command)

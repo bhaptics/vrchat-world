@@ -38,5 +38,16 @@ namespace bHaptics.VRChatWorld
 
             Bhaptics.PlayLoop("hit", 0.5f, 1.5f, 180.5f, -0.25f, 500, 3);
         }
+
+        [TestCase(0.0000012f, "0")]
+        [TestCase(-0.0000012f, "0")]
+        [TestCase(0.0001f, "0.0001")]
+        [TestCase(10000000f, "10000000")]
+        public void PlayParam_WritesNoExponent(float angleX, string expected)
+        {
+            LogAssert.Expect(LogType.Log, "[bLog] PlayParam hit 1 1 " + expected + " 0");
+
+            Bhaptics.PlayParam("hit", 1f, 1f, angleX, 0f);
+        }
     }
 }
