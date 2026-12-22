@@ -33,13 +33,16 @@ namespace bHaptics.VRChatWorld
         /// </summary>
         public void Link()
         {
-            if (string.IsNullOrEmpty(appId) || string.IsNullOrEmpty(apiKey))
+            // A space pasted along with a value would split the command the Player reads.
+            string id = appId.Trim();
+            string key = apiKey.Trim();
+            if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(key))
             {
                 Debug.LogWarning("[bHaptics] Link skipped: set the App ID and API key on " + gameObject.name + ".");
                 return;
             }
 
-            Bhaptics.Link(appId, apiKey);
+            Bhaptics.Link(id, key);
         }
 
         public void Ping()
