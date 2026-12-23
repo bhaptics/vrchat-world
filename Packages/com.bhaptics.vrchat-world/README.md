@@ -63,7 +63,7 @@ player leaves.
 | `PlayLoop(eventName, intensity, duration, angleX, offsetY, interval, maxCount)` | Plays an event repeatedly. |
 | `Stop(eventName)`, `StopAll()` | Stops one event, or all of them. |
 | `Exit()` | Tells the Player the local player left the world. |
-| `Ping()` | Sends a test command. |
+| `Ping()` | Asks the Player to ping all connected devices. |
 | `GetParams(…)` | Turns a hit position into `angleX` and `offsetY` for `PlayParam`. |
 
 ## Known limitations

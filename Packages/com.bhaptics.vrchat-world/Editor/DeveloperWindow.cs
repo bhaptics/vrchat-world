@@ -7,9 +7,8 @@ using UnityEngine.UIElements;
 namespace bHaptics.VRChatWorld
 {
     /// <summary>
-    /// Links the open scene to a haptic app and lists its events. The App ID and API key are kept
-    /// on the scene's Haptic App component, the only place Udon reads them from, so the window
-    /// edits that component.
+    /// Links the open scene to a haptic app and lists its events.
+    /// The window edits the App ID and API key on the scene's <see cref="HapticApp"/> component.
     /// </summary>
     public class DeveloperWindow : EditorWindow
     {
@@ -27,7 +26,7 @@ namespace bHaptics.VRChatWorld
         private HelpBox eventStatus;
         private ListView eventList;
 
-        // Serialized with the window: the list outlives a script compilation without asking the server again.
+        // Keep the list across script recompilations to avoid another server request.
         [SerializeField] private List<string> eventNames = new List<string>();
 
         [MenuItem("bHaptics/World/Developer Window")]
@@ -58,10 +57,9 @@ namespace bHaptics.VRChatWorld
             eventList.makeItem = () => new Label();
             eventList.bindItem = (item, index) => ((Label)item).text = eventNames[index];
 
-            // What the last refresh found, not the server: this runs again after every script compilation.
             ShowEvents(eventNames);
 
-            // Unity keeps the field across a script compilation, but these new fields are bound to nothing.
+            // Clear the restored reference so Refresh binds the new fields after recompilation.
             hapticApp = null;
             EditorApplication.hierarchyChanged += Refresh;
             Refresh();
@@ -72,14 +70,13 @@ namespace bHaptics.VRChatWorld
             EditorApplication.hierarchyChanged -= Refresh;
         }
 
-        // Looked up again on every hierarchy change: the component can be added, deleted or undone
-        // behind the window's back.
+        // Hierarchy edits and Undo can replace or remove the component while the window is open.
         private void Refresh()
         {
             HapticApp found = FindObjectOfType<HapticApp>(true);
             if (found == null)
             {
-                // The fields keep their text, and hold what Link will write.
+                // Unbinding preserves the entered values for the next Link.
                 content.Unbind();
             }
             else if (found != hapticApp)
@@ -103,18 +100,17 @@ namespace bHaptics.VRChatWorld
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
             Undo.RegisterCreatedObjectUndo(instance, "Link Haptic App");
 
-            // Trimmed: a space pasted along with a value would split the command the Player reads.
+            // Pasted whitespace can split the Link command into extra arguments.
             var app = new SerializedObject(instance.GetComponent<HapticApp>());
             app.FindProperty("appId").stringValue = appIdField.value.Trim();
             app.FindProperty("apiKey").stringValue = apiKeyField.value.Trim();
             app.ApplyModifiedProperties();
 
-            // Not left to hierarchyChanged, which Unity holds back while the editor is in the background.
+            // Bind immediately because Unity defers hierarchyChanged until the next editor update.
             Refresh();
             FetchEvents();
         }
 
-        // Asked for by Link and Refresh only, to spare the server.
         private void FetchEvents()
         {
             string appId = appIdField.value.Trim();

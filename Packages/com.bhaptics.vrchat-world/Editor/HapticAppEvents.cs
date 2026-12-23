@@ -20,12 +20,12 @@ namespace bHaptics.VRChatWorld
         /// <summary>Empty unless the status is Ok.</summary>
         public string[] eventNames = new string[0];
 
-        /// <summary>What went wrong, when the status is Failed.</summary>
+        /// <summary>Error details when the status is Failed.</summary>
         public string detail = "";
     }
 
     /// <summary>
-    /// Asks the bHaptics server for the events of a haptic app.
+    /// Retrieves event names for a haptic app from the bHaptics server.
     /// </summary>
     public static class HapticAppEvents
     {
@@ -33,22 +33,22 @@ namespace bHaptics.VRChatWorld
         private const int TimeoutSeconds = 10;
 
         /// <summary>
-        /// One request to the server. Call it when the user asks for it, never on a timer or when a
-        /// window opens: every creator's editor would repeat it.
+        /// Fetch the haptic event names and pass the result to <paramref name="done"/>.
+        /// <para>To limit server traffic, fetch the list only when the user requests it.</para>
         /// </summary>
         public static void Fetch(string appId, string apiKey, Action<HapticAppEventsResult> done)
         {
             Send(Url + "?workspace-id=" + Uri.EscapeDataString(appId) + "&api-key=" + Uri.EscapeDataString(apiKey) + "&last-version=-1", done);
         }
 
-        // The URL holds the API key: it must not reach a log or a message.
+        // Never log or display the URL because it contains the API key.
         private static void Send(string url, Action<HapticAppEventsResult> done)
         {
             UnityWebRequest request = UnityWebRequest.Get(url);
             request.timeout = TimeoutSeconds;
             request.SendWebRequest().completed += _ =>
             {
-                // No status code: the server was never reached.
+                // Use the request error when no HTTP status code is available.
                 HapticAppEventsResult result = request.responseCode == 0
                     ? Failed(request.error)
                     : Parse(request.responseCode, request.downloadHandler.text);
@@ -66,7 +66,7 @@ namespace bHaptics.VRChatWorld
             }
             catch (ArgumentException)
             {
-                // Not JSON: an error page from something in front of the server.
+                // Fall back to the HTTP status if the response cannot be parsed.
             }
 
             if (response == null)
@@ -91,8 +91,7 @@ namespace bHaptics.VRChatWorld
                 return new HapticAppEventsResult { status = HapticAppEventsStatus.Ok, eventNames = names.ToArray() };
             }
 
-            // Told apart by the message: the server also answers 404 to a wrong path and 400 to a
-            // missing parameter.
+            // Check the message because a wrong path also returns 404 and a missing parameter returns 400.
             if (response.errorMessage == "No workspace")
             {
                 return new HapticAppEventsResult { status = HapticAppEventsStatus.AppNotFound };
@@ -111,7 +110,6 @@ namespace bHaptics.VRChatWorld
             return new HapticAppEventsResult { status = HapticAppEventsStatus.Failed, detail = detail };
         }
 
-        // The fields of the server's answer that are read; it holds more.
         [Serializable]
         private class Response
         {

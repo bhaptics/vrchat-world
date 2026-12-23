@@ -34,6 +34,9 @@ play its haptic events from Udon. It is the world-side sibling of bHaptics Avata
 - Keep `.meta` GUIDs stable across versions: worlds reference our scripts and assets by GUID.
 - Code, comments, docs and commit messages are in English. Comments are one or two lines: the
   constraint or the gotcha. UI text and docs use bHaptics' official product names.
+- Public API comments may be longer: XML comments that let a world creator use the API from the
+  code editor alone, in the style of the bHaptics Unity SDK2 (`summary`, `para`, `param` with the
+  valid range).
 
 ## The command contract
 The bHaptics Player is the consumer. Udon can't send OSC or open a connection, so the world
@@ -54,7 +57,7 @@ one line, `[bLog] <command> <arguments separated by spaces>`:
 
 Do not change these lines from this repository; any change is agreed with the Player side
 first. `[bLog]` is a command channel: never use the prefix for diagnostics. All of it goes
-through `Bhaptics.Send`.
+through `Bhaptics.Log`.
 
 Never commit a real App ID or API key, in code, samples, tests or docs.
 

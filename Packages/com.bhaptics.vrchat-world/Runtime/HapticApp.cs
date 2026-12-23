@@ -5,8 +5,8 @@ using VRC.SDKBase;
 namespace bHaptics.VRChatWorld
 {
     /// <summary>
-    /// Links the world to a haptic app. Put one in the scene: the Player throws away the events
-    /// of a world that hasn't linked.
+    /// Component for linking a VRChat world to a haptic app.
+    /// <para>Call <see cref="Link"/> before playing haptic events if Link On Start is disabled.</para>
     /// </summary>
     [AddComponentMenu("bHaptics/Haptic App")]
     [UdonBehaviourSyncMode(BehaviourSyncMode.None)]
@@ -28,12 +28,11 @@ namespace bHaptics.VRChatWorld
         }
 
         /// <summary>
-        /// Safe to call again: the Player may not have been reading the log yet when the world
-        /// loaded.
+        /// Link this world to the haptic app using the App ID and API key set on this component.
         /// </summary>
         public void Link()
         {
-            // A space pasted along with a value would split the command the Player reads.
+            // Pasted whitespace can split the Link command into extra arguments.
             string id = appId.Trim();
             string key = apiKey.Trim();
             if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(key))
@@ -45,11 +44,17 @@ namespace bHaptics.VRChatWorld
             Bhaptics.Link(id, key);
         }
 
+        /// <summary>
+        /// Call <see cref="Bhaptics.Ping"/> from a UI button or via SendCustomEvent.
+        /// </summary>
         public void Ping()
         {
             Bhaptics.Ping();
         }
 
+        /// <summary>
+        /// Call <see cref="Bhaptics.StopAll"/> from a UI button or via SendCustomEvent.
+        /// </summary>
         public void StopAll()
         {
             Bhaptics.StopAll();
@@ -57,7 +62,7 @@ namespace bHaptics.VRChatWorld
 
         public override void OnPlayerLeft(VRCPlayerApi player)
         {
-            // A player who has already gone can arrive here invalid, and isLocal throws on it.
+            // The player reference may already be invalid when this callback runs.
             if (Utilities.IsValid(player) && player.isLocal)
             {
                 Bhaptics.Exit();
