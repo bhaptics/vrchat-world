@@ -74,11 +74,6 @@ namespace bHaptics.VRChatWorld
             offset = Mathf.Clamp(Vector3.Dot(hitPosition, up), -0.5f, 0.5f);
         }
 
-        public static void GetParams(Transform playerTransform, Vector3 globalHitPosition, out float angle, out float offset)
-        {
-            GetParams(playerTransform.position, playerTransform.rotation, globalHitPosition, out angle, out offset);
-        }
-
         // Always a decimal point: left to the player's culture, a German or French PC writes 0,5.
         // Never an exponent: without a format, 0.0000012 is written 1.2E-06. Here it becomes 0.
         private static string Format(float value)
