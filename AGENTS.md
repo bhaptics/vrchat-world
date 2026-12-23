@@ -49,7 +49,7 @@ one line, `[bLog] <command> <arguments separated by spaces>`:
 | `[bLog] PlayLoop <event> <intensity> <duration> <angleX> <offsetY> <interval> <maxCount>` | Play repeatedly |
 | `[bLog] Stop <event>` | Stop an event |
 | `[bLog] StopAll` | Stop every event |
-| `[bLog] Mode AtH enter\|keep\|exit` | Audio-to-haptic mode |
+| `[bLog] Mode AtH enter\|keep\|exit` | Audio-to-haptic mode. Left out of the package's API in `1.0.0-preview.1` |
 | `[bLog] Exit` | The local player left the world |
 
 Do not change these lines from this repository; any change is agreed with the Player side

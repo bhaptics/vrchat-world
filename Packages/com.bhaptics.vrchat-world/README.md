@@ -62,7 +62,6 @@ player leaves.
 | `PlayParam(eventName, intensity, duration, angleX, offsetY)` | Plays an event scaled, and turned around or moved along the body. |
 | `PlayLoop(eventName, intensity, duration, angleX, offsetY, interval, maxCount)` | Plays an event repeatedly. |
 | `Stop(eventName)`, `StopAll()` | Stops one event, or all of them. |
-| `SetAudioToHaptic(mode)` | Enters, keeps or exits the Player's audio-to-haptic mode. |
 | `Exit()` | Tells the Player the local player left the world. |
 | `Ping()` | Sends a test command. |
 | `GetParams(…)` | Turns a hit position into `angleX` and `offsetY` for `PlayParam`. |

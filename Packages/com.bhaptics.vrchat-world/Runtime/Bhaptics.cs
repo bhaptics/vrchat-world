@@ -48,22 +48,6 @@ namespace bHaptics.VRChatWorld
             Send("StopAll");
         }
 
-        public static void SetAudioToHaptic(AudioToHapticMode mode)
-        {
-            switch (mode)
-            {
-                case AudioToHapticMode.Enter:
-                    Send("Mode AtH enter");
-                    break;
-                case AudioToHapticMode.Keep:
-                    Send("Mode AtH keep");
-                    break;
-                case AudioToHapticMode.Exit:
-                    Send("Mode AtH exit");
-                    break;
-            }
-        }
-
         /// <summary>Tells the Player the local player left the world.</summary>
         public static void Exit()
         {
