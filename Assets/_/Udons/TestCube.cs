@@ -10,6 +10,6 @@ public class TestCube : UdonSharpBehaviour
     public override void Interact()
     {
         // Bhaptics.Play("game_start");
-        Bhaptics.PlayParam("bullet_hit", 1, 1, 10, 10);
+        Bhaptics.PlayParam("bullet_hit", 1, 1, 10, 0.1f);
     }
 }
