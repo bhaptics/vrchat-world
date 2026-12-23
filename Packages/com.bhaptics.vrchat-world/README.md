@@ -53,6 +53,14 @@ App) and enter the App ID and API key on it. Without the component, call
 `Bhaptics.Link(appId, apiKey)` yourself before playing, and `Bhaptics.Exit()` when the local
 player leaves.
 
+## AI usage
+
+We used generative AI to help write parts of the UdonSharp runtime code (the `Bhaptics` API
+and the **Haptic App** component) and the Unity editor code for the **Developer Window**.
+
+Before uploading your world, see VRChat's [AI Usage Disclosure guide](https://creators.vrchat.com/worlds/ai-usage-disclosure/)
+to decide which options apply to your world in the SDK Control Panel.
+
 ## API
 
 | Call | What it does |
