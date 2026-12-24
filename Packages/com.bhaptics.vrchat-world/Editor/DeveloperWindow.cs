@@ -1,13 +1,15 @@
 using System.Collections.Generic;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEditor.UIElements;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 namespace bHaptics.VRChatWorld
 {
     /// <summary>
-    /// Links the open scene to a haptic app and lists its events.
+    /// Links the active scene to a haptic app and lists its events.
     /// The window edits the App ID and API key on the scene's <see cref="HapticApp"/> component.
     /// </summary>
     public class DeveloperWindow : EditorWindow
@@ -62,18 +64,31 @@ namespace bHaptics.VRChatWorld
             // Clear the restored reference so Refresh binds the new fields after recompilation.
             hapticApp = null;
             EditorApplication.hierarchyChanged += Refresh;
+            EditorSceneManager.activeSceneChangedInEditMode += OnActiveSceneChanged;
             Refresh();
         }
 
         private void OnDisable()
         {
             EditorApplication.hierarchyChanged -= Refresh;
+            EditorSceneManager.activeSceneChangedInEditMode -= OnActiveSceneChanged;
+        }
+
+        // Values entered for one scene must not be linked to another.
+        private void OnActiveSceneChanged(Scene previous, Scene next)
+        {
+            // Unbind first: the previous scene may still be open, and clearing a bound field clears its component.
+            content.Unbind();
+            hapticApp = null;
+            appIdField.value = "";
+            apiKeyField.value = "";
+            Refresh();
         }
 
         // Hierarchy edits and Undo can replace or remove the component while the window is open.
         private void Refresh()
         {
-            HapticApp found = FindObjectOfType<HapticApp>(true);
+            HapticApp found = FindHapticApp();
             if (found == null)
             {
                 // Unbinding preserves the entered values for the next Link.
@@ -87,6 +102,21 @@ namespace bHaptics.VRChatWorld
             hapticApp = found;
             content.EnableInClassList("linked", found != null);
             UpdateLinkButton();
+        }
+
+        // Other open scenes may be linked to their own haptic app.
+        private static HapticApp FindHapticApp()
+        {
+            foreach (GameObject root in SceneManager.GetActiveScene().GetRootGameObjects())
+            {
+                var found = root.GetComponentInChildren<HapticApp>(true);
+                if (found != null)
+                {
+                    return found;
+                }
+            }
+
+            return null;
         }
 
         private void UpdateLinkButton()
