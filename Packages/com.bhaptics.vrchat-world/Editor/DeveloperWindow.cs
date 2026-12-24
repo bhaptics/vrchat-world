@@ -28,9 +28,6 @@ namespace bHaptics.VRChatWorld
         private HelpBox eventStatus;
         private ListView eventList;
 
-        // Keep the list across script recompilations to avoid another server request.
-        [SerializeField] private List<string> eventNames = new List<string>();
-
         [MenuItem("bHaptics/World/Developer Window")]
         private static void Open()
         {
@@ -50,16 +47,16 @@ namespace bHaptics.VRChatWorld
             eventStatus = content.Q<HelpBox>("eventStatus");
             eventList = content.Q<ListView>("eventList");
 
-            appIdField.RegisterValueChangedCallback(_ => UpdateLinkButton());
-            apiKeyField.RegisterValueChangedCallback(_ => UpdateLinkButton());
+            appIdField.RegisterValueChangedCallback(_ => OnAppChanged());
+            apiKeyField.RegisterValueChangedCallback(_ => OnAppChanged());
             linkButton.clicked += Link;
             refreshButton.clicked += FetchEvents;
             content.Q<Button>("selectButton").clicked += SelectHapticApp;
             content.Q<Button>("portalButton").clicked += () => Application.OpenURL(DeveloperPortalUrl);
             eventList.makeItem = () => new Label();
-            eventList.bindItem = (item, index) => ((Label)item).text = eventNames[index];
+            eventList.bindItem = (item, index) => ((Label)item).text = (string)eventList.itemsSource[index];
 
-            ShowEvents(eventNames);
+            ShowEvents();
 
             // Clear the restored reference so Refresh binds the new fields after recompilation.
             hapticApp = null;
@@ -124,6 +121,17 @@ namespace bHaptics.VRChatWorld
             linkButton.SetEnabled(appIdField.value.Trim() != "" && apiKeyField.value.Trim() != "");
         }
 
+        // The values change by typing, by Undo, or when the fields are bound to another component.
+        private void OnAppChanged()
+        {
+            UpdateLinkButton();
+
+            // The error and the pending request belong to the previous values.
+            eventStatus.AddToClassList("hidden");
+            refreshButton.SetEnabled(true);
+            ShowEvents();
+        }
+
         private void Link()
         {
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
@@ -152,17 +160,30 @@ namespace bHaptics.VRChatWorld
             }
 
             refreshButton.SetEnabled(false);
-            HapticAppEvents.Fetch(appId, apiKey, ShowResult);
+            eventCount.text = "Getting the events...";
+            HapticAppEvents.Fetch(appId, apiKey, result =>
+            {
+                if (result.status == HapticAppEventsStatus.Ok)
+                {
+                    HapticAppEventsCache.instance.Store(appId, result.eventNames);
+                }
+
+                // The window may show another app by the time the server answers.
+                if (appIdField.value.Trim() == appId && apiKeyField.value.Trim() == apiKey)
+                {
+                    ShowResult(result);
+                }
+            });
         }
 
         private void ShowResult(HapticAppEventsResult result)
         {
             refreshButton.SetEnabled(true);
+            ShowEvents();
             switch (result.status)
             {
                 case HapticAppEventsStatus.Ok:
                     eventStatus.AddToClassList("hidden");
-                    ShowEvents(new List<string>(result.eventNames));
                     break;
                 case HapticAppEventsStatus.AppNotFound:
                     ShowStatus(HelpBoxMessageType.Error, "No haptic app has this App ID. Check it in the Developer Portal.");
@@ -183,13 +204,21 @@ namespace bHaptics.VRChatWorld
             eventStatus.RemoveFromClassList("hidden");
         }
 
-        private void ShowEvents(List<string> names)
+        private void ShowEvents()
         {
-            names.Sort(string.CompareOrdinal);
-            eventNames = names;
-            eventList.itemsSource = eventNames;
+            List<string> names = HapticAppEventsCache.instance.Find(appIdField.value.Trim());
+            eventList.EnableInClassList("hidden", names == null);
+            eventList.itemsSource = names;
             eventList.Rebuild();
-            eventCount.text = names.Count == 0 ? "No events" : names.Count == 1 ? "1 event" : names.Count + " events";
+
+            if (names == null)
+            {
+                eventCount.text = "Press Refresh to list the events";
+            }
+            else
+            {
+                eventCount.text = names.Count == 0 ? "No events" : names.Count == 1 ? "1 event" : names.Count + " events";
+            }
         }
 
         private void SelectHapticApp()
