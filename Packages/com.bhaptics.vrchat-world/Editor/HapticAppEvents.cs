@@ -73,17 +73,15 @@ namespace bHaptics.VRChatWorld
                 return Failed("HTTP " + httpStatus);
             }
 
-            if (httpStatus == 200 && response.status)
+            // The message is null when it is missing: that is not an app without events.
+            if (httpStatus == 200 && response.status && response.message != null)
             {
                 var names = new List<string>();
-                if (response.message != null)
+                foreach (Event one in response.message)
                 {
-                    foreach (Event one in response.message)
+                    if (!string.IsNullOrEmpty(one.key))
                     {
-                        if (!string.IsNullOrEmpty(one.key))
-                        {
-                            names.Add(one.key);
-                        }
+                        names.Add(one.key);
                     }
                 }
 

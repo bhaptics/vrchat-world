@@ -55,6 +55,16 @@ namespace bHaptics.VRChatWorld
             Assert.AreEqual("HTTP 404, No static resource api/v1/gone.", result.detail);
         }
 
+        // An empty list here would replace the stored event names.
+        [Test]
+        public void Parse_Fails_WhenTheEventsAreMissing()
+        {
+            HapticAppEventsResult result = HapticAppEvents.Parse(200, "{\"status\":true,\"errorMessage\":null,\"timestamp\":1700000000002,\"code\":200}");
+
+            Assert.AreEqual(HapticAppEventsStatus.Failed, result.status);
+            Assert.AreEqual("HTTP 200", result.detail);
+        }
+
         [TestCase("<html><body>Bad Gateway</body></html>")]
         [TestCase("")]
         [TestCase("[]")]
