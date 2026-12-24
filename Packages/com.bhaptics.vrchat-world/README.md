@@ -47,6 +47,9 @@ A name that isn't in the list plays nothing and reports nothing, so check it aga
 Every call plays on the local player only: Udon runs on each visitor's own client, so call it
 where the event happens to that visitor.
 
+Don't play events from `Start`: the Player may not be linked yet. Play them when something
+happens to the visitor, such as a hit or a button press.
+
 The Player may start reading the log after the world loaded. To let visitors link again, call
 the component's `Link` from a UI button or with `SendCustomEvent`; turn **Link On Start** off to
 link only then. `Ping` and `StopAll` can be called the same way.
