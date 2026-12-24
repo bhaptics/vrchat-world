@@ -22,8 +22,7 @@ This version is a preview. If you don't see it, turn on **Show Pre-Release Packa
 
 1. Open **bHaptics > World > Developer Window**, enter your haptic app's **App ID** and
    **API Key**, and press **Link**. This adds the **[bHaptics]** object to your scene: its
-   **Haptic App** component links when the world loads and tells the Player when the visitor
-   leaves.
+   **Haptic App** component links when the world loads.
 2. The window lists the events of your haptic app. Press **Refresh** after you change them in
    the Developer Portal: the window asks the bHaptics server only when you press Link or
    Refresh.
@@ -56,8 +55,7 @@ link only then. `Ping` and `StopAll` can be called the same way.
 
 Instead of the window, you can add **Haptic App** yourself (Add Component > bHaptics > Haptic
 App) and enter the App ID and API key on it. Without the component, call
-`Bhaptics.Link(appId, apiKey)` yourself before playing, and `Bhaptics.Exit()` when the local
-player leaves.
+`Bhaptics.Link(appId, apiKey)` yourself before playing.
 
 ## AI usage
 
