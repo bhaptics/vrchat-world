@@ -33,8 +33,7 @@ namespace bHaptics.VRChatWorld
         private const int TimeoutSeconds = 10;
 
         /// <summary>
-        /// Fetch the haptic event names and pass the result to <paramref name="done"/>.
-        /// <para>To limit server traffic, fetch the list only when the user requests it.</para>
+        /// Fetch the haptic event names. To limit server traffic, fetch the list only when the user requests it.
         /// </summary>
         public static void Fetch(string appId, string apiKey, Action<HapticAppEventsResult> done)
         {
