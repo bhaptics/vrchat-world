@@ -15,6 +15,9 @@ commands, and the bHaptics Player of each visitor plays them on that visitor's d
 Add the bHaptics listing to VCC or ALCOM (`https://vpm.bhaptics.com/index.json`), then add
 **bHaptics World** to your world project.
 
+This version is a preview. If you don't see it, turn on **Show Pre-Release Packages** in VCC
+(Settings > Packages) or **Show Prerelease Packages** in ALCOM's settings.
+
 ## Quick start
 
 1. Open **bHaptics > World > Developer Window**, enter your haptic app's **App ID** and
