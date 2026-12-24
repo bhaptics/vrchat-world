@@ -1,0 +1,24 @@
+{
+  "name": "com.bhaptics.vrchat-world.Editor.Tests",
+  "rootNamespace": "bHaptics.VRChatWorld",
+  "references": [
+    "com.bhaptics.vrchat-world",
+    "com.bhaptics.vrchat-world.Editor",
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "autoReferenced": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "optionalUnityReferences": []
+}

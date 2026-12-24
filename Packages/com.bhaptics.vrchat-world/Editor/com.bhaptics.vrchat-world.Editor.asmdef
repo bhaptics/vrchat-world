@@ -1,0 +1,18 @@
+{
+  "name": "com.bhaptics.vrchat-world.Editor",
+  "rootNamespace": "bHaptics.VRChatWorld",
+  "references": [
+    "com.bhaptics.vrchat-world",
+    "UdonSharp.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "autoReferenced": true,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "defineConstraints": [],
+  "optionalUnityReferences": []
+}

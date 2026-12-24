@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="DeveloperWindow.uss" />
+    <ui:VisualElement name="developerWindow" class="developer-window">
+        <ui:HelpBox message-type="Info" text="This scene isn't linked to a haptic app. Enter the App ID and API key of your haptic app, from the bHaptics Developer Portal, then link." class="unlinked-only" />
+        <ui:TextField name="appIdField" label="App ID" binding-path="appId" />
+        <ui:TextField name="apiKeyField" label="API Key" binding-path="apiKey" />
+        <ui:VisualElement class="buttons">
+            <ui:Button name="linkButton" text="Link" class="unlinked-only" />
+            <ui:Button name="selectButton" text="Select Haptic App" class="linked-only" />
+            <ui:Button name="portalButton" text="Developer Portal" />
+        </ui:VisualElement>
+        <ui:VisualElement class="events linked-only">
+            <ui:VisualElement class="events-header">
+                <ui:Label name="eventCount" class="events-count" />
+                <ui:Button name="refreshButton" text="Refresh" />
+            </ui:VisualElement>
+            <ui:HelpBox name="eventStatus" class="hidden" />
+            <ui:ListView name="eventList" class="events-list" fixed-item-height="18" selection-type="None" show-alternating-row-backgrounds="ContentOnly" />
+            <ui:Label class="events-hint" text="Refresh after you change the events in the Developer Portal. In Udon, play one by its name: Bhaptics.Play(&quot;name&quot;)." />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
