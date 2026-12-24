@@ -13,7 +13,7 @@ play its haptic events from Udon. It is the world-side sibling of bHaptics Avata
 - `Assets/` — local scratch. Dev-only content (test scenes, dev tools) goes in `Assets/_/`.
 - `.github/workflows/release.yml` — builds the release zip and .unitypackage, from
   `vrchat-community/template-package`; reads the package name from the `PACKAGE_NAME`
-  repository variable.
+  repository variable. The VPM listing is built in `bhaptics/vpm` from this repository's releases.
 
 ## Development setup
 - Unity 2022.3.22f1; manage packages with VCC or ALCOM.
